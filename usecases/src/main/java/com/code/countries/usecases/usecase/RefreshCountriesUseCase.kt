@@ -1,12 +1,14 @@
 package com.code.countries.usecases.usecase
 
 import com.code.countries.data.repository.CountryRepository
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 class RefreshCountriesUseCase @Inject constructor(
     private val repository: CountryRepository
 ) {
-    suspend operator fun invoke(): Result<Unit> {
-        return repository.refreshCountries()
+    suspend operator fun invoke(): Result<Unit> = withContext(context = Dispatchers.IO){
+        return@withContext repository.refreshCountries()
     }
 }
